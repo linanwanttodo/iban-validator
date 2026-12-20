@@ -1,3 +1,5 @@
+// Repository: https://github.com/linanwanttodo/iban-validator
+// Author: linanwanttodo <linanwanttodo@gmail.com>
 import { readFileSync, writeFileSync, readdirSync, openSync, closeSync, readSync, writeSync, fstatSync } from 'node:fs';
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
 
