@@ -36,10 +36,6 @@ for (let s = 0; s < 289; s++) {
   T_W2[s] = ok ? 0x0000000a : 0x000a4449;
 }
 
-const W_XX0 = 0x49205858, W_XX1 = 0x4c41564e, W_XX2 = 0x000a4449;
-const W_V0 = 0x56200000, W_V1 = 0x44494c41;
-const W_I0 = 0x49200000;
-
 function processRange(buf: Uint8Array, n: number, initialAb?: ArrayBuffer | SharedArrayBuffer) {
   let cap = initialAb ? initialAb.byteLength : Math.max(1 << 20, Math.floor(n * 0.55) + 64);
   let ab: ArrayBuffer | SharedArrayBuffer = initialAb ?? new ArrayBuffer(cap);
@@ -117,7 +113,7 @@ function processRange(buf: Uint8Array, n: number, initialAb?: ArrayBuffer | Shar
     if (p === 4) {
       const bstart = i;
       let spaces = 0;
-      base = LPAIR[(c0 - 65) * 26 + (c1 - 65)] + DPAIR[h2 * 10 + h3];
+      base = LPAIR[c0 * 26 + c1 - 1755] + DPAIR[h2 * 10 + h3];
       let tailV = 0, tailMask = 0;
       while (i + 4 <= n) {
         const v = idv.getUint32(i, true);
